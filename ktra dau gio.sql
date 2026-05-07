@@ -7,7 +7,7 @@ CREATE TABLE Department (
     DeptName VARCHAR(50) NOT NULL
 );
 
--- 2. Bảng SinhVien
+-- 2. Bảng sinh viên
 CREATE TABLE Student (
     StudentID VARCHAR(6) PRIMARY KEY,
     FullName VARCHAR(50),
@@ -17,14 +17,14 @@ CREATE TABLE Student (
     FOREIGN KEY (DeptID) REFERENCES Department(DeptID)
 );
 
--- 3. Bảng MonHoc
+-- 3. Bảng môn học
 CREATE TABLE Course (
     CourseID VARCHAR(6) PRIMARY KEY,
     CourseName VARCHAR(50),
     Credits INT
 );
 
--- 4. Bảng DangKy
+-- 4. Bảng đăng ký
 CREATE TABLE Enrollment (
     StudentID VARCHAR(6),
     CourseID VARCHAR(6),
@@ -34,7 +34,6 @@ CREATE TABLE Enrollment (
     FOREIGN KEY (CourseID) REFERENCES Course(CourseID)
 );
 
--- Chèn dữ liệu mẫu
 INSERT INTO Department VALUES
 ('IT','Information Technology'),
 ('BA','Business Administration'),
